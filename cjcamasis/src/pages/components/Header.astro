@@ -1,12 +1,15 @@
 <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-brand" href="/">CJ</a>
+        <a class="site-brand" href="/">
+            <span class="site-brand-mark" aria-hidden="true">CJ</span>
+            <span>CJ Camasis</span>
+        </a>
         <div class="site-nav-links">
-            <a href="/">Home</a>
+            <a href="/#home">Home</a>
             <a href="#about">About Us</a>
             <a href="#services">Services</a>
             <a href="#contact">Contact</a>
-            <button id="darkModeToggle" type="button" aria-pressed="false">
+            <button id="darkModeToggle" class="theme-toggle" type="button" aria-pressed="false">
                 <span aria-hidden="true">🌙</span>
                 <span id="darkModeLabel">Dark Mode</span>
             </button>
@@ -17,9 +20,38 @@
 <script>
     const toggle = document.querySelector<HTMLButtonElement>("#darkModeToggle");
     const label = document.querySelector<HTMLSpanElement>("#darkModeLabel");
-    const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('.site-nav-links a[href^="#"]');
-    const homeLink = document.querySelector<HTMLAnchorElement>('.site-nav-links a[href="/"]');
+    const sectionLinks = document.querySelectorAll<HTMLAnchorElement>(
+        '.site-nav-links a[href^="#"]',
+    );
+    const homeLink = document.querySelector<HTMLAnchorElement>(
+        '.site-nav-links a[href="/#home"]',
+    );
     const sections = document.querySelectorAll<HTMLElement>(".nav-panel");
+
+    const showHome = () => {
+        sections.forEach((section) => {
+            section.hidden = false;
+        });
+    };
+
+    const showSection = (target: HTMLElement) => {
+        sections.forEach((section) => {
+            section.hidden = section !== target;
+        });
+    };
+
+    const restoreView = () => {
+        const view = window.location.hash.slice(1);
+        const target = Array.from(sections).find(
+            (section) => section.id === view,
+        );
+
+        if (view && view !== "home" && target) {
+            showSection(target);
+        } else {
+            showHome();
+        }
+    };
 
     toggle?.addEventListener("click", () => {
         const isDark = document.documentElement.dataset.theme !== "dark";
@@ -30,12 +62,14 @@
 
     homeLink?.addEventListener("click", (event) => {
         event.preventDefault();
-        sections.forEach((section) => {
-            section.hidden = false;
-        });
+        window.history.pushState(null, "", "#home");
+        showHome();
         window.scrollTo({
             top: 0,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                .matches
+                ? "auto"
+                : "smooth",
         });
     });
 
@@ -45,13 +79,18 @@
             if (!target) return;
 
             event.preventDefault();
-            sections.forEach((section) => {
-                section.hidden = section !== target;
-            });
+            window.history.pushState(null, "", link.hash);
+            showSection(target);
             target.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                block: "start"
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                    .matches
+                    ? "auto"
+                    : "smooth",
+                block: "start",
             });
         });
     });
+
+    window.addEventListener("popstate", restoreView);
+    restoreView();
 </script>
