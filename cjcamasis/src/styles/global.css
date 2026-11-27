@@ -191,13 +191,82 @@ main {
 	line-height: 1.2;
 }
 
+.hero-banner {
+	position: relative;
+	display: grid;
+	min-height: 190px;
+	overflow: hidden;
+	align-items: center;
+	padding: 18px 28px;
+	border-color: #cbd9ff;
+	background:
+		radial-gradient(circle at 8% 50%, rgb(255 255 255 / 55%) 0 18%, transparent 18.5%),
+		linear-gradient(112deg, #dce8ff 0%, #eef3ff 55%, #d7e4ff 100%);
+	grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) minmax(170px, 240px);
+	gap: 24px;
+}
+
+.hero-shoe-art {
+	display: grid;
+	min-height: 145px;
+	place-items: center;
+}
+
+.hero-shoe-art img {
+	width: min(100%, 210px);
+	height: 150px;
+	object-fit: contain;
+	transform: rotate(-9deg);
+}
+
+.hero-copy {
+	padding-left: 28px;
+	border-left: 1px solid rgb(37 99 235 / 35%);
+}
+
+.hero-eyebrow {
+	margin: 0 0 3px;
+	color: var(--brand-color);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.hero-copy h1 {
+	margin: 0;
+	color: #152b61;
+	font-size: clamp(32px, 4vw, 48px);
+	font-weight: 800;
+	letter-spacing: -0.05em;
+	line-height: 1.08;
+}
+
+.hero-description {
+	max-width: 390px;
+	margin: 8px 0 0;
+	color: #263b67;
+	font-size: 14px;
+}
+
+.hero-tagline {
+	justify-self: center;
+	color: #1654d1;
+	font-family: "Segoe Script", "Brush Script MT", cursive;
+	font-size: clamp(22px, 3vw, 34px);
+	font-style: italic;
+	font-weight: 600;
+	white-space: nowrap;
+	transform: rotate(-7deg);
+}
+
 .section-description {
 	margin: 8px 0 0;
 	color: color-mix(in srgb, var(--page-foreground) 68%, transparent);
 }
 
 .services-panel {
-	padding: clamp(24px, 5vw, 48px);
+	padding: clamp(20px, 4vw, 34px);
 }
 
 .services-panel .section-title {
@@ -208,22 +277,23 @@ main {
 .services-list {
 	display: grid;
 	max-width: 760px;
-	margin: 28px auto 0;
+	margin: 22px auto 0;
 	padding: 0;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 12px;
+	gap: 8px 12px;
 	list-style: none;
 }
 
 .service-item {
 	display: flex;
-	min-height: 60px;
+	min-height: 42px;
 	align-items: center;
 	gap: 12px;
-	padding: 14px 16px;
+	padding: 8px 12px;
 	border: 1px solid var(--border-color);
-	border-radius: 14px;
-	background: var(--surface-raised);
+	border-radius: 12px;
+	background: linear-gradient(110deg, var(--surface-raised), var(--surface-background));
+	font-size: 13px;
 	font-weight: 600;
 }
 
@@ -242,38 +312,92 @@ main {
 
 .shoe-list {
 	display: grid;
-	max-width: 880px;
-	margin: 24px auto 0;
-	gap: 12px;
+	margin-top: 24px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
 }
 
-.shoe-row {
-	display: grid;
+.shoe-card {
 	min-width: 0;
-	align-items: center;
-	padding: 12px;
 	border: 1px solid var(--border-color);
-	border-radius: 16px;
+	border-radius: 20px;
 	background: var(--surface-raised);
-	grid-template-columns: minmax(0, 7rem) minmax(0, 8rem) minmax(0, 1fr);
-	gap: 16px;
+	padding: 12px;
+	transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.shoe-card:hover {
+	box-shadow: var(--soft-shadow);
+	transform: translateY(-3px);
+}
+
+.shoe-image-frame {
+	display: grid;
+	aspect-ratio: 1.12 / 1;
+	overflow: hidden;
+	place-items: center;
+	border-radius: 15px;
+	background: #d9f9e3;
+}
+
+.shoe-card:nth-child(5n + 2) .shoe-image-frame {
+	background: #ffe0d2;
+}
+
+.shoe-card:nth-child(5n + 3) .shoe-image-frame {
+	background: #eee1ff;
+}
+
+.shoe-card:nth-child(5n + 4) .shoe-image-frame {
+	background: #fff0c9;
+}
+
+.shoe-card:nth-child(5n + 5) .shoe-image-frame {
+	background: #d8f5f5;
+}
+
+.shoe-image {
+	width: 88%;
+	height: 88%;
+	object-fit: contain;
+	mix-blend-mode: multiply;
+	transition: transform 180ms ease;
+}
+
+.shoe-card:hover .shoe-image {
+	transform: scale(1.05) rotate(-2deg);
+}
+
+.shoe-card-details {
+	display: grid;
+	margin-top: 14px;
+	gap: 9px;
 }
 
 .shoe-label {
 	font-size: 16px;
-	font-weight: 650;
+	font-weight: 750;
+	letter-spacing: 0.01em;
 }
 
-.shoe-image {
-	width: 100%;
-	max-width: 128px;
-	height: 88px;
-	justify-self: center;
-	border: 1px solid var(--border-color);
-	border-radius: 12px;
-	background: #ffffff;
-	object-fit: contain;
-	padding: 8px;
+.shoe-rating {
+	display: flex;
+	min-height: 28px;
+	align-items: center;
+	gap: 2px;
+}
+
+.rating-stars {
+	color: #f59e0b;
+	font-size: 18px;
+	letter-spacing: 1px;
+	line-height: 1;
+}
+
+.rating-value {
+	margin-left: 6px;
+	color: color-mix(in srgb, var(--page-foreground) 62%, transparent);
+	font-size: 12px;
 }
 
 .shoe-input,
@@ -393,6 +517,29 @@ textarea.contact-field {
 		min-height: 68px;
 	}
 
+	.hero-banner {
+		min-height: 160px;
+		padding: 16px;
+		grid-template-columns: minmax(100px, 150px) minmax(0, 1fr);
+		gap: 14px;
+	}
+
+	.hero-shoe-art {
+		min-height: 120px;
+	}
+
+	.hero-shoe-art img {
+		height: 120px;
+	}
+
+	.hero-copy {
+		padding-left: 18px;
+	}
+
+	.hero-tagline {
+		display: none;
+	}
+
 	.page-sections {
 		padding-top: 24px;
 	}
@@ -401,10 +548,6 @@ textarea.contact-field {
 		grid-template-columns: 1fr;
 	}
 
-	.shoe-row {
-		grid-template-columns: minmax(0, 6rem) minmax(0, 6rem) minmax(0, 1fr);
-		gap: 10px;
-	}
 }
 
 @media (max-width: 560px) {
@@ -439,19 +582,44 @@ textarea.contact-field {
 		padding: 18px 0 32px;
 	}
 
-	.shoe-row {
-		padding: 9px;
-		grid-template-columns: minmax(0, 4.5rem) minmax(0, 4.75rem) minmax(0, 1fr);
-		gap: 8px;
+	.hero-banner {
+		min-height: 0;
+		padding: 16px;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.hero-shoe-art {
+		min-height: 85px;
+	}
+
+	.hero-shoe-art img {
+		height: 90px;
+	}
+
+	.hero-copy {
+		padding-left: 12px;
+	}
+
+	.hero-eyebrow {
+		font-size: 9px;
+	}
+
+	.hero-copy h1 {
+		font-size: 27px;
+	}
+
+	.hero-description {
+		margin-top: 4px;
+		font-size: 12px;
 	}
 
 	.shoe-label {
 		font-size: 14px;
 	}
 
-	.shoe-image {
-		height: 68px;
-		padding: 5px;
+	.shoe-list {
+		grid-template-columns: 1fr;
 	}
 
 	.shoe-input {

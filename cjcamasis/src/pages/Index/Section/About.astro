@@ -1,56 +1,88 @@
-<section id="about" class="nav-panel section-card shoes-panel" aria-labelledby="shoes-heading">
-	<h2 id="shoes-heading" class="section-title">List of Shoes</h2>
-	<p class="section-description">Enter a shoe name for each brand.</p>
+---
+const shoes = [
+    {
+        id: "adidas",
+        name: "Adidas",
+        rating: 5,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzf8W3ApaFBbbp37ucxnmzbCTKf67iGWXoPEmYk9ggvQ&s=10",
+    },
+    {
+        id: "nike",
+        name: "Nike",
+        rating: 5,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwzbjcC7VoXZygByIKza7U9sQSLMxuh9fv8tm4R7-qaA&s=10",
+    },
+    {
+        id: "jordan",
+        name: "Jordan",
+        rating: 5,
+        image: "https://www.basketballemotion.com/imagesarticulos/260944/750/zapatilla-jordan-air-jordan-5-retro-traube-blanco-0.webp",
+    },
+    {
+        id: "puma",
+        name: "Puma",
+        rating: 5,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8MS0jy1CRVWat1bHJJR4FXncPSDh0tONWJICToextrw&s=10",
+    },
+    {
+        id: "converse",
+        name: "Converse",
+        rating: 5,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtv3KybJPd33JCapiTjaA8Unkx-QptXh38w6hlQzSnwg&s=10",
+    },
+    {
+        id: "curry",
+        name: "Curry",
+        rating: 5,
+        image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQk3lIQlyj4dSLMlu9bnCa5VjlxoaUwi5ZfqUydsJtLDVT1gDIgRBk8JxKT2xNwVIY30whQjLcKOHtd6Q-2Kl2hSF-xBjOpAj0VLWLSpyenH1rSEcJsq4zJ",
+    },
+];
+---
 
-	<div class="shoe-list">
-		<div class="shoe-row">
-			<label for="adidas" class="shoe-label">Adidas</label>
-			<img
-				src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzf8W3ApaFBbbp37ucxnmzbCTKf67iGWXoPEmYk9ggvQ&s=10"
-				alt="Adidas shoes"
-				class="shoe-image"
-			/>
-			<input id="adidas" type="text" placeholder="Enter Adidas shoe" class="shoe-input" />
-		</div>
+<section
+    id="about"
+    class="nav-panel section-card shoes-panel"
+    aria-labelledby="shoes-heading"
+>
+    <h2 id="shoes-heading" class="section-title">
+        List of Shoes
+    </h2>
+    <p class="section-description">
+        Browse each brand and enter the shoe name you want.
+    </p>
 
-		<div class="shoe-row">
-			<label for="nike" class="shoe-label">Nike</label>
-			<img
-				src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwzbjcC7VoXZygByIKza7U9sQSLMxuh9fv8tm4R7-qaA&s=10"
-				alt="Nike shoes"
-				class="shoe-image"
-			/>
-			<input id="nike" type="text" placeholder="Enter Nike shoe" class="shoe-input" />
-		</div>
-
-		<div class="shoe-row">
-			<label for="jordan" class="shoe-label">Jordan</label>
-			<img
-				src="https://www.basketballemotion.com/imagesarticulos/260944/750/zapatilla-jordan-air-jordan-5-retro-traube-blanco-0.webp"
-				alt="Jordan shoes"
-				class="shoe-image"
-			/>
-			<input id="jordan" type="text" placeholder="Enter Jordan shoe" class="shoe-input" />
-		</div>
-
-		<div class="shoe-row">
-			<label for="puma" class="shoe-label">Puma</label>
-			<img
-				src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8MS0jy1CRVWat1bHJJR4FXncPSDh0tONWJICToextrw&s=10"
-				alt="Puma shoes"
-				class="shoe-image"
-			/>
-			<input id="puma" type="text" placeholder="Enter Puma shoe" class="shoe-input" />
-		</div>
-
-		<div class="shoe-row">
-			<label for="converse" class="shoe-label">Converse</label>
-			<img
-				src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtv3KybJPd33JCapiTjaA8Unkx-QptXh38w6hlQzSnwg&s=10"
-				alt="Converse shoes"
-				class="shoe-image"
-			/>
-			<input id="converse" type="text" placeholder="Enter Converse shoe" class="shoe-input" />
-		</div>
-	</div>
+    <div class="shoe-list">
+        {shoes.map((shoe) => (
+            <div class="shoe-card">
+                <div class="shoe-image-frame">
+                    <img
+                        src={shoe.image}
+                        alt={`${shoe.name} shoes`}
+                        class="shoe-image"
+                    />
+                </div>
+                <div class="shoe-card-details">
+                    <label for={shoe.id} class="shoe-label">
+                        {shoe.name}
+                    </label>
+                    <div
+                        class="shoe-rating"
+                        role="img"
+                        aria-label={`${shoe.rating} out of 5 stars`}
+                    >
+                        <span class="rating-stars" aria-hidden="true">
+                            ★★★★★
+                        </span>
+                        <span class="rating-value">{shoe.rating}/5</span>
+                    </div>
+                    <input
+                        id={shoe.id}
+                        type="text"
+                        placeholder={`Enter ${shoe.name} shoe`}
+                        class="shoe-input"
+                    />
+                </div>
+            </div>
+        ))}
+    </div>
 </section>
