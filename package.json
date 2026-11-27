@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "npm --prefix cjcamasis run dev"
+  },
   "dependencies": {
     "gsap": "^3.15.1"
   }

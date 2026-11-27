@@ -1,0 +1,57 @@
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-brand" href="/">CJ</a>
+        <div class="site-nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <button id="darkModeToggle" type="button" aria-pressed="false">
+                <span aria-hidden="true">🌙</span>
+                <span id="darkModeLabel">Dark Mode</span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const toggle = document.querySelector<HTMLButtonElement>("#darkModeToggle");
+    const label = document.querySelector<HTMLSpanElement>("#darkModeLabel");
+    const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('.site-nav-links a[href^="#"]');
+    const homeLink = document.querySelector<HTMLAnchorElement>('.site-nav-links a[href="/"]');
+    const sections = document.querySelectorAll<HTMLElement>(".nav-panel");
+
+    toggle?.addEventListener("click", () => {
+        const isDark = document.documentElement.dataset.theme !== "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        toggle.setAttribute("aria-pressed", String(isDark));
+        if (label) label.textContent = isDark ? "Light Mode" : "Dark Mode";
+    });
+
+    homeLink?.addEventListener("click", (event) => {
+        event.preventDefault();
+        sections.forEach((section) => {
+            section.hidden = false;
+        });
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+    });
+
+    sectionLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            const target = document.querySelector<HTMLElement>(link.hash);
+            if (!target) return;
+
+            event.preventDefault();
+            sections.forEach((section) => {
+                section.hidden = section !== target;
+            });
+            target.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                block: "start"
+            });
+        });
+    });
+</script>
